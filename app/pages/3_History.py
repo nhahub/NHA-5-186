@@ -8,16 +8,9 @@ import pandas as pd
 import streamlit as st
 import ui
 
-FINDINGS_PAGE = "pages/2_Findings.py"
-
 
 def verdict(result: dict) -> str:
     return "Vulnerable" if result["vulnerable"] else "Clean"
-
-
-def open_findings(entry: dict) -> None:
-    """Make this scan the current one, so the Findings page shows it."""
-    st.session_state["last_result"] = entry["result"]
 
 
 st.title("History")
@@ -48,9 +41,6 @@ for number, entry in reversed(list(enumerate(history, start=1))):
     with st.expander(title):
         st.code(entry["code"], language="cpp" if entry["language"] == "cpp" else "python")
         ui.result_card(entry["result"])
-        if st.button("Open in Findings", key=f"open-{number}"):
-            open_findings(entry)
-            st.switch_page(FINDINGS_PAGE)
 
 if st.button("Clear history"):
     st.session_state["history"] = []
