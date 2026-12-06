@@ -47,7 +47,6 @@ def load_example() -> None:
 def show_summary(result: dict) -> None:
     """Result shown here until the Result page exists."""
     ui.result_card(result)
-    st.page_link("pages/2_Findings.py", label="See findings")
 
 
 ui.header("Paste a function, pick its language, and scan it for likely vulnerabilities.")
